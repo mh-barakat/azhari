@@ -68,5 +68,22 @@ footer{text-align:center;margin-top:24px;font-size:16px;font-weight:bold;color:#
 </div>
 <footer>بالتوفيق والنجاح</footer>
 </div>
+  <div style="position:fixed;bottom:10px;left:10px;z-index:9999;background:#fff;border:1px solid #dbeafe;border-radius:999px;padding:5px 12px;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;color:#2563eb;box-shadow:0 4px 12px rgba(22,50,79,.12)">
+  Views: <span id="mainViewsCount">...</span>
+</div>
+  <script>
+(function(){
+  var el=document.getElementById("mainViewsCount"); if(!el) return;
+  var counted=false; try{counted=sessionStorage.getItem("mainViewsCounted")==="1";}catch(e){}
+  var key="sb_publishable_A-ghJVy-Buf6X0GpWJlUQw_g62qNXfy";
+  if(counted){
+    fetch("https://xsmipckvjzatmhyrzwko.supabase.co/rest/v1/page_views?id=eq.3&select=views",{headers:{"apikey":key}})
+    .then(function(r){return r.json();}).then(function(rows){el.textContent=rows[0].views;}).catch(function(){el.textContent="";});
+    return;
+  }
+  fetch("https://xsmipckvjzatmhyrzwko.supabase.co/rest/v1/rpc/increment_views_by_id",{method:"POST",headers:{"apikey":key,"Content-Type":"application/json"},body:JSON.stringify({p_id:3})})
+  .then(function(r){return r.json();}).then(function(n){el.textContent=n;try{sessionStorage.setItem("mainViewsCounted","1");}catch(e){}}).catch(function(){el.textContent="";});
+})();
+</script>
 </body>
 </html>
